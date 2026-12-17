@@ -13,7 +13,7 @@ Scope: source files currently committed to the repository. This is a static code
 
 - Core Kotlin sources (`AssistantModels`, `AutonomyPolicy`, `ModelRouter`, `ArjunSystemPrompt`) compiled successfully with Kotlin/JVM and the coroutines runtime.
 - A local runtime smoke harness passed 12 assertions covering routine allowlist, sensitive approval, caller risk-label spoofing, unknown-action denial, prohibited-action denial, photo-capture approval, online selection, offline routing, provider failure fallback, missing-model fallback and cancellation propagation.
-- The Android app itself was not built: Gradle/Android SDK are not installed in this execution environment, and no GitHub Actions run is available yet.
+- The first GitHub Actions Android build attempt failed during SDK setup because the setup action requested the removed legacy `tools` SDK package. The workflow was corrected to install `platform-tools` only; the corrected commit has not yet produced a new run result. The Gradle build task was never reached in the failed attempt.
 
 ## Tests added
 
