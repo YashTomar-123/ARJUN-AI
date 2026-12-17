@@ -33,6 +33,19 @@ AssistantUseCase -> ToolGateway -> Android capability adapters
 - Unknown actions fail closed. Prohibited actions never execute.
 - Safe browsing must not claim to inspect encrypted traffic inside other apps or bypass DRM.
 
-## Project status
+## Current implementation status
 
-This repository is a foundation scaffold, not a finished assistant or APK. Provider networking, local model runtime, research pipeline, exam-document ingestion, camera workflow, WhatsApp quick replies, browser/video adapters, tests and device integration remain to be implemented and verified.
+- Online / Offline / Manual mode selector with persistent DataStore setting.
+- Room database and memory repository foundation.
+- Android application container.
+- Basic Compose dashboard and autonomy policy unit tests.
+- GitHub Actions debug APK workflow.
+
+Still pending: real AI provider adapters, ViewModel/use-case command pipeline, local model runtime, research and exam-document workflows, camera workflow, WhatsApp notification quick replies, safe browser/video adapters and physical-device testing.
+
+## Build
+
+GitHub Actions workflow: `.github/workflows/android-build.yml`.
+Open the repository's **Actions** tab and select **Android debug APK**. The workflow uploads `app-debug.apk` as a 14-day artifact when a build succeeds.
+
+A successful build artifact is not a finished ARJUN feature set. Integrations must be implemented and tested separately.
