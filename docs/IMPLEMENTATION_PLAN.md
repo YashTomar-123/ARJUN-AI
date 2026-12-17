@@ -6,9 +6,18 @@
 - [x] Implement fail-closed autonomy policy
 - [x] Implement online -> on-device -> fallback router contract
 - [x] Define ARJUN system prompt and Room memory DAO/entity
-- [ ] Add Room database, repository and dependency injection
-- [ ] Wire ViewModel and command screen
+- [x] Add Room database, memory repository and application container
+- [x] Persist Online / Offline / Manual mode with DataStore
+- [x] Add command dashboard mode selector
+- [x] Add GitHub Actions debug APK build workflow
+- [x] Add autonomy policy unit tests
+- [ ] Wire dedicated ViewModel and real command pipeline
 - [ ] Add Online / Offline / Manual mode selector and persisted preference
+
+## Build pipeline
+- GitHub Actions workflow is committed at `.github/workflows/android-build.yml`.
+- Build status and APK artifact still need confirmation in the repository Actions tab.
+- Local build has not yet been run; this is not a verified APK.
 
 ## Sprint 2 — Intelligence and operating modes
 - Online provider adapter with secure user-configured credentials
