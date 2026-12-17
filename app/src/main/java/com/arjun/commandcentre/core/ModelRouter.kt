@@ -5,18 +5,20 @@ interface AiModel {
     suspend fun generate(prompt: String): String
 }
 
-/** Online -> on-device -> transparent fallback. */
+/** Tries the selected route in order and never lets provider failures crash the app. */
 class ModelRouter(private val online: AiModel?, private val onDevice: AiModel?) {
     suspend fun respond(prompt: String, onlineAllowed: Boolean): Pair<String, ModelSource> {
-        if (onlineAllowed && online?.isAvailable() == true) {
-            runCatching { online.generate(prompt) }.getOrNull()
-                ?.let { return it to ModelSource.ONLINE }
-        }
-        if (onDevice?.isAvailable() == true) {
-            runCatching { onDevice.generate(prompt) }.getOrNull()
-                ?.let { return it to ModelSource.ON_DEVICE }
-        }
+        if (onlineAllowed) tryModel(online, prompt)?.let { return it to ModelSource.ONLINE }
+        tryModel(onDevice, prompt)?.let { return it to ModelSource.ON_DEVICE }
         return "AI model abhi available nahi hai. Main offline basic functions tak limited hoon." to
             ModelSource.OFFLINE_FALLBACK
+    }
+
+    private suspend fun tryModel(model: AiModel?, prompt: String): String? {
+        if (model == null) return null
+        return runCatching {
+            if (!model.isAvailable()) return@runCatching null
+            model.generate(prompt).takeIf { it.isNotBlank() }
+        }.getOrNull()
     }
 }
