@@ -44,6 +44,7 @@ class ModelRouterTest {
             FakeModel(answer = "local")
         )
         router.respond("hello", true)
+        Unit
     }
 
     @Test fun missingModelsReturnExplicitFallback() = runBlocking {
