@@ -1,5 +1,7 @@
 package com.arjun.commandcentre.core
 
+import kotlinx.coroutines.CancellationException
+
 interface AiModel {
     suspend fun isAvailable(): Boolean
     suspend fun generate(prompt: String): String
@@ -16,9 +18,12 @@ class ModelRouter(private val online: AiModel?, private val onDevice: AiModel?) 
 
     private suspend fun tryModel(model: AiModel?, prompt: String): String? {
         if (model == null) return null
-        return runCatching {
-            if (!model.isAvailable()) return@runCatching null
-            model.generate(prompt).takeIf { it.isNotBlank() }
-        }.getOrNull()
+        return try {
+            if (!model.isAvailable()) null else model.generate(prompt).takeIf { it.isNotBlank() }
+        } catch (cancelled: CancellationException) {
+            throw cancelled
+        } catch (_: Exception) {
+            null
+        }
     }
 }
